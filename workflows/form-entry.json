@@ -1,0 +1,196 @@
+{
+  "id": "szCsCleanForm001",
+  "name": "CS-CL · List cleaner · Form entry (public n8n form)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Form entry\nPublic n8n form `/form/demo-customer-list-cleaner`. It hands the answers to the main pipeline workflow (which also serves the custom web UI and its JSON API) and shows the result page.",
+        "height": 200,
+        "width": 440,
+        "color": 5
+      },
+      "id": "2f9e4486-573d-5ad5-be90-7d41c4bca698",
+      "name": "Note 0",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "AI Customer List Cleaner · live demo",
+        "formDescription": "Paste a contact list as CSV. Connected workflows read the columns, clean names, emails, phone numbers and dates, log every change and point out possible duplicates. Nothing is merged or deleted. Use made-up contacts only. The web version lets you accept suggestions: https://n8n.saizul.com/webhook/customer-list-cleaner\n\nNote: this public demo runs on free AI models, so accuracy is limited. With paid, better models the output is much better.\nনোট: এই ডেমোতে ফ্রি AI মডেল ব্যবহার করা হয়েছে, তাই নির্ভুলতা সীমিত। পেইড ও উন্নত মডেল ব্যবহার করলে আউটপুট অনেক ভালো হবে।",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Contact list (CSV)",
+              "fieldName": "csv",
+              "fieldType": "textarea",
+              "requiredField": true,
+              "defaultValue": "Customer,Mob.,E-mail,Org,Since,Town,Remarks\nRAHIM UDDIN,01700-000101,rahim.uddin@example.com,Shapla Traders,12/08/2025,Dhaka,Prefers a call after 5 pm\nRahim Uddin,+880 1700 000101,Rahim.Uddin@Example.com,Shapla Traders,2025-08-12,dhaka,\nfarhana  akter,1700000102,farhana.akter@gmial.com,Padma Foods,25/03/2025,Sylhet,Asked for a price list\nFarhana Akhter,,farhana.akter@gmail.com,Padma Foods,,Sylhet,\nMd. Karim Hossain,(+88) 01700 000103,karim@example.org,Meghna Tools,3/4/2025,Khulna,\nKarim Hosen,+8801700000199,,Meghna Tools,,Khulna,New number\nNusrat Jahan,০১৭০০০০০১০৪,nusrat.jahan@example,Tista Fashion,14 Feb 2025,Rajshahi,\nTanvir Ahmed,01700000105,tanvir@example.net,Jamuna IT,31/02/2025,Dhaka,=HYPERLINK(\"https://example.com\";\"open\")\nSharmin Sultana,01700000105,sharmin@example.net,,07.09.2025,Dhaka,Wife of Tanvir\n\"Chowdhury, Imran\",0170000,imran.chowdhury@example.com,Surma Travels,2025/11/30,Sylhet,\nOliver Grant,447700900123,oliver.grant@example.co.uk,Northgate Ltd,Nov 5 2025,London,\nMaya Lewis,+1 212-555-0147,maya.lewis@example.com,Hudson Crafts,11/27/2025,New York,-\nRina Das,1.7E+09,\"rina.das@example.com; rina@example.org\",Surma Travels,45931,Sylhet,\nN/A,01700-000110,info@example.com,Karnaphuli Agro,5 Jan 25,Chattogram,Main office line"
+            },
+            {
+              "fieldLabel": "Country of numbers without a code",
+              "fieldName": "country",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Bangladesh"
+                  },
+                  {
+                    "option": "India"
+                  },
+                  {
+                    "option": "United Kingdom"
+                  },
+                  {
+                    "option": "United States"
+                  },
+                  {
+                    "option": "Canada"
+                  },
+                  {
+                    "option": "UAE"
+                  },
+                  {
+                    "option": "Saudi Arabia"
+                  },
+                  {
+                    "option": "Singapore"
+                  },
+                  {
+                    "option": "Malaysia"
+                  },
+                  {
+                    "option": "Australia"
+                  },
+                  {
+                    "option": "Pakistan"
+                  }
+                ]
+              },
+              "defaultValue": "Bangladesh"
+            },
+            {
+              "fieldLabel": "Dates such as 03/04/2026",
+              "fieldName": "date_order",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Ask me"
+                  },
+                  {
+                    "option": "Day first"
+                  },
+                  {
+                    "option": "Month first"
+                  }
+                ]
+              },
+              "defaultValue": "Ask me"
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "path": "demo-customer-list-cleaner",
+          "buttonLabel": "Clean the list",
+          "appendAttribution": false,
+          "ignoreBots": true,
+          "customCss": "\n@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap');\n:root{--font-family:'Inter','Hind Siliguri',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-weight-bold:650;\n--font-size-body:14px;--font-size-label:14px;--font-size-input:15px;--font-size-header:26px;--font-size-paragraph:15px;--font-size-subheader:15px;\n--font-size-html-h1:26px;--font-size-html-h2:21px;--font-size-html-h3:17px;--font-size-html-h4:15px;\n--color-background:#f3f6fb;--color-card-bg:rgba(255,255,255,.92);--color-card-border:rgba(15,27,45,.08);--color-card-shadow:rgba(16,40,90,.10);\n--color-link:#0071e3;--color-header:#0f1b2d;--color-label:#1d2b40;--color-input-border:#d5ddea;--color-input-text:#0f1b2d;\n--color-focus-border:#0071e3;--color-submit-btn-bg:#0071e3;--color-submit-btn-text:#fff;--color-required:#e5484d;--color-html-text:#2b3a52;\n--color-html-link:#0071e3;--color-header-subtext:#5b6b80;--border-radius-card:28px;--card-border-radius:28px;--border-radius-input:14px;\n--padding-card:34px;--card-padding:34px;--padding-form-input:13px 14px;--submit-btn-height:54px;--checkbox-size:20px;\n--box-shadow-card:0 1px 0 rgba(255,255,255,.9) inset,0 30px 80px -30px rgba(16,40,90,.28),0 8px 24px -12px rgba(16,40,90,.12)}\nbody{background:radial-gradient(900px 520px at 12% -8%,rgba(0,113,227,.16),transparent 60%),radial-gradient(800px 520px at 100% 0%,rgba(191,90,242,.13),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(48,209,88,.08),transparent 60%),#f3f6fb;min-height:100vh;-webkit-font-smoothing:antialiased}\n.container{padding-top:44px;padding-bottom:56px}\n.card{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(15,27,45,.07)}\n.form-header{text-align:left}\n.form-header::before{content:'● LIVE n8n DEMO · SAIZUL AMIN';display:inline-block;margin-bottom:16px;padding:6px 12px;border-radius:999px;background:rgba(0,113,227,.08);color:#0071e3;font:600 11.5px/1 'Inter',sans-serif;letter-spacing:.09em}\n.form-header h1{font-weight:800;letter-spacing:-.025em;line-height:1.15;color:#0f1b2d;text-align:left}\n.form-header p{color:#5b6b80;line-height:1.6;text-align:left;margin-top:10px}\nlabel,.form-label{font-weight:600;color:#1d2b40;letter-spacing:-.005em}\n.form-input,input[type=text],input[type=email],input[type=number],input[type=date],input[type=password],textarea,select{border-radius:14px!important;border:1px solid #d5ddea!important;background:#fff!important;color:#0f1b2d!important;transition:border-color .2s,box-shadow .2s}\ntextarea{min-height:120px;line-height:1.55}\n.form-input:focus,input:focus,textarea:focus,select:focus{outline:none!important;border-color:#0071e3!important;box-shadow:0 0 0 4px rgba(0,113,227,.15)!important}\n::placeholder{color:#97a3b6;opacity:1}\n.multiselect{display:flex;flex-wrap:wrap;gap:8px}\n.multiselect-option{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #d5ddea;border-radius:999px;background:#fff;transition:all .2s}\n.multiselect-option:has(input:checked){border-color:#0071e3;background:rgba(0,113,227,.07)}\n.multiselect-option label{font-weight:500}\ninput[type=checkbox],input[type=radio]{accent-color:#0071e3}\n.file-input-wrapper{border:1.5px dashed #b9c6da!important;border-radius:16px!important;background:rgba(0,113,227,.03)!important}\n#submit-btn{border-radius:16px;font-weight:650;font-size:16px;letter-spacing:-.01em;background:linear-gradient(135deg,#0a84ff,#5e5ce6);box-shadow:0 14px 30px -12px rgba(10,132,255,.6),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .2s}\n#submit-btn:hover{transform:translateY(-1px);box-shadow:0 18px 36px -12px rgba(10,132,255,.7),inset 0 1px 0 rgba(255,255,255,.35)}\n#submit-btn svg{fill:#fff}\n.error-show{color:#e5484d}\n@media (max-width:520px){:root{--padding-card:22px;--card-padding:22px;--font-size-header:22px}.container{padding-top:20px}}\n:root{--container-width:560px}"
+        }
+      },
+      "id": "57242404-1eda-5e39-a47e-ecdd215ca899",
+      "name": "Demo form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "68396f60-06c7-523f-8c89-61ca71fb4e9a"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "szCsCleanMain001",
+          "mode": "id"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "28b16114-7a59-5c1a-bdd3-a58c0ab0100b",
+      "name": "Run the main pipeline",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap');html,body{margin:0;min-height:100%;background:radial-gradient(900px 520px at 12% -8%,rgba(0,113,227,.14),transparent 60%),radial-gradient(800px 520px at 100% 0%,rgba(191,90,242,.12),transparent 60%),#f3f6fb;font-family:'Inter','Hind Siliguri',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#2b3a52;-webkit-font-smoothing:antialiased}.szr{max-width:800px;margin:40px auto 56px;padding:0 16px;box-sizing:border-box}.szr-card{font-size:15px;line-height:1.55;background:rgba(255,255,255,.95);border:1px solid rgba(15,27,45,.07);border-radius:28px;padding:32px 30px;box-shadow:0 30px 80px -30px rgba(16,40,90,.28),0 8px 24px -12px rgba(16,40,90,.12)}.szr-k{display:inline-block;margin-bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(48,209,88,.12);color:#1f8a3d;font:600 11.5px/1 'Inter',sans-serif;letter-spacing:.09em}.szr h1{margin:0 0 14px;font-size:28px;font-weight:800;letter-spacing:-.025em;color:#0f1b2d;line-height:1.15}.szr table td,.szr table th{font-family:inherit}.szr a{color:#0071e3}@media (max-width:560px){.szr{margin:16px auto}.szr-card{padding:22px 18px;border-radius:22px}.szr h1{font-size:23px}}</style><div class=\"szr\"><div class=\"szr-card\"><div class=\"szr-k\">✓ RESULT · LIVE n8n DEMO</div><h1>Clean list</h1>{{ $json.html }}</div></div>",
+        "options": {
+          "formTitle": "Clean list",
+          "customCss": "\n@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap');\n:root{--font-family:'Inter','Hind Siliguri',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-weight-bold:650;\n--font-size-body:14px;--font-size-label:14px;--font-size-input:15px;--font-size-header:26px;--font-size-paragraph:15px;--font-size-subheader:15px;\n--font-size-html-h1:26px;--font-size-html-h2:21px;--font-size-html-h3:17px;--font-size-html-h4:15px;\n--color-background:#f3f6fb;--color-card-bg:rgba(255,255,255,.92);--color-card-border:rgba(15,27,45,.08);--color-card-shadow:rgba(16,40,90,.10);\n--color-link:#0071e3;--color-header:#0f1b2d;--color-label:#1d2b40;--color-input-border:#d5ddea;--color-input-text:#0f1b2d;\n--color-focus-border:#0071e3;--color-submit-btn-bg:#0071e3;--color-submit-btn-text:#fff;--color-required:#e5484d;--color-html-text:#2b3a52;\n--color-html-link:#0071e3;--color-header-subtext:#5b6b80;--border-radius-card:28px;--card-border-radius:28px;--border-radius-input:14px;\n--padding-card:34px;--card-padding:34px;--padding-form-input:13px 14px;--submit-btn-height:54px;--checkbox-size:20px;\n--box-shadow-card:0 1px 0 rgba(255,255,255,.9) inset,0 30px 80px -30px rgba(16,40,90,.28),0 8px 24px -12px rgba(16,40,90,.12)}\nbody{background:radial-gradient(900px 520px at 12% -8%,rgba(0,113,227,.16),transparent 60%),radial-gradient(800px 520px at 100% 0%,rgba(191,90,242,.13),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(48,209,88,.08),transparent 60%),#f3f6fb;min-height:100vh;-webkit-font-smoothing:antialiased}\n.container{padding-top:44px;padding-bottom:56px}\n.card{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(15,27,45,.07)}\n.form-header{text-align:left}\n.form-header::before{content:'● LIVE n8n DEMO · SAIZUL AMIN';display:inline-block;margin-bottom:16px;padding:6px 12px;border-radius:999px;background:rgba(0,113,227,.08);color:#0071e3;font:600 11.5px/1 'Inter',sans-serif;letter-spacing:.09em}\n.form-header h1{font-weight:800;letter-spacing:-.025em;line-height:1.15;color:#0f1b2d;text-align:left}\n.form-header p{color:#5b6b80;line-height:1.6;text-align:left;margin-top:10px}\nlabel,.form-label{font-weight:600;color:#1d2b40;letter-spacing:-.005em}\n.form-input,input[type=text],input[type=email],input[type=number],input[type=date],input[type=password],textarea,select{border-radius:14px!important;border:1px solid #d5ddea!important;background:#fff!important;color:#0f1b2d!important;transition:border-color .2s,box-shadow .2s}\ntextarea{min-height:120px;line-height:1.55}\n.form-input:focus,input:focus,textarea:focus,select:focus{outline:none!important;border-color:#0071e3!important;box-shadow:0 0 0 4px rgba(0,113,227,.15)!important}\n::placeholder{color:#97a3b6;opacity:1}\n.multiselect{display:flex;flex-wrap:wrap;gap:8px}\n.multiselect-option{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #d5ddea;border-radius:999px;background:#fff;transition:all .2s}\n.multiselect-option:has(input:checked){border-color:#0071e3;background:rgba(0,113,227,.07)}\n.multiselect-option label{font-weight:500}\ninput[type=checkbox],input[type=radio]{accent-color:#0071e3}\n.file-input-wrapper{border:1.5px dashed #b9c6da!important;border-radius:16px!important;background:rgba(0,113,227,.03)!important}\n#submit-btn{border-radius:16px;font-weight:650;font-size:16px;letter-spacing:-.01em;background:linear-gradient(135deg,#0a84ff,#5e5ce6);box-shadow:0 14px 30px -12px rgba(10,132,255,.6),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .2s}\n#submit-btn:hover{transform:translateY(-1px);box-shadow:0 18px 36px -12px rgba(10,132,255,.7),inset 0 1px 0 rgba(255,255,255,.35)}\n#submit-btn svg{fill:#fff}\n.error-show{color:#e5484d}\n@media (max-width:520px){:root{--padding-card:22px;--card-padding:22px;--font-size-header:22px}.container{padding-top:20px}}\n:root{--container-width:760px}\n.form-header::before{content:'✓ RESULT · LIVE n8n DEMO'}\n.card table{border-radius:12px;overflow:hidden}\n.card h3,.card h4{color:#0f1b2d;letter-spacing:-.01em}\n.card a{color:#0071e3}\n"
+        }
+      },
+      "id": "bb8db082-cabb-5370-9551-6b6925a3e594",
+      "name": "Show result",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        440,
+        0
+      ],
+      "webhookId": "bb8db082-cabb-5370-9551-6b6925a3e594"
+    }
+  ],
+  "connections": {
+    "Demo form": {
+      "main": [
+        [
+          {
+            "node": "Run the main pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run the main pipeline": {
+      "main": [
+        [
+          {
+            "node": "Show result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "saveDataErrorExecution": "none"
+  },
+  "tags": []
+}
